@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star Estates CRM</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <aside class="sidebar">
+            <div class="sidebar-brand">Star Estates</div>
+            <div class="role-switcher" id="roleSwitcher">
+                <button class="role-btn active" data-role="sales" onclick="switchRole('sales')">Sales Manager</button>
+                <button class="role-btn" data-role="marketing" onclick="switchRole('marketing')">Marketing Head</button>
+            </div>
+            <nav class="sidebar-nav" id="sidebarNav">
+                <a class="nav-link active" data-view="dashboard">Dashboard</a>
+                <a class="nav-link" data-view="pipeline">Pipeline</a>
+                <a class="nav-link" data-view="contacts">Contacts</a>
+                <a class="nav-link" data-view="churn">Churn Center</a>
+                <a class="nav-link" data-view="reports">Reports</a>
+                <a class="nav-link" data-view="team">Team Performance</a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="sidebar-stat"><span class="stat-num" id="sidebarActive">--</span><span class="stat-label">Active</span></div>
+                <div class="sidebar-stat"><span class="stat-num" id="sidebarBooked">--</span><span class="stat-label">Booked</span></div>
+            </div>
+        </aside>
+        <main class="main" id="main"></main>
+    </div>
+    <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal()">
+        <div class="modal" id="modal" onclick="event.stopPropagation()"></div>
+    </div>
+    <div class="toast-wrap" id="toastWrap"></div>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
